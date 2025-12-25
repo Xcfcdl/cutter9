@@ -264,8 +264,9 @@ class ImageCutterApp:
         self.drop_label.bind("<Button-1>", self.select_file)
         
         # 创建滚动区域用于显示切图
-        self.canvas = ctk.CTkCanvas(self.drop_frame, bg='white', highlightthickness=0)
-        self.scrollbar = ctk.CTkScrollbar(self.drop_frame, command=self.canvas.yview)
+        self.canvas_frame = tk.Frame(self.drop_frame, bg='white')
+        self.canvas = ctk.CTkCanvas(self.canvas_frame, bg='white', highlightthickness=0)
+        self.scrollbar = ctk.CTkScrollbar(self.canvas_frame, command=self.canvas.yview)
         self.scrollable_frame = tk.Frame(self.canvas, bg='white')
         
         self.scrollable_frame.bind(
@@ -501,7 +502,8 @@ class ImageCutterApp:
         
         # 显示滚动区域
         if not self.canvas_visible:
-            self.canvas.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+            self.canvas_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+            self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
             self.scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
             self.canvas_visible = True
         
@@ -823,6 +825,7 @@ class ImageCutterApp:
         
         # 隐藏滚动区域，显示拖拽提示
         if self.canvas_visible:
+            self.canvas_frame.pack_forget()
             self.canvas.pack_forget()
             self.scrollbar.pack_forget()
             self.canvas_visible = False
